@@ -1,6 +1,6 @@
 {
   "name": "@prompt-flow/core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "PromptFlow 核心：提示词流程契约、流程图模型、RunLoop 引擎与插件注册表（框架无关）",
   "type": "module",
   "main": "./dist/index.js",

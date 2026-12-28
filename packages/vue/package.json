@@ -1,6 +1,6 @@
 {
   "name": "@prompt-flow/vue",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Vue 3 bindings for PromptFlow: reactive usePromptFlow composable and FlowNodeCard for Vue Flow.",
   "type": "module",
   "main": "./dist/index.js",
@@ -28,7 +28,7 @@
     "build": "node ../../scripts/build-package.mjs vue"
   },
   "dependencies": {
-    "@prompt-flow/core": "^1.0.0"
+    "@prompt-flow/core": "^1.1.0"
   },
   "peerDependencies": {
     "@xyflow/vue": "^2.0.0",
