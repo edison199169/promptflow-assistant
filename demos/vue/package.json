@@ -13,7 +13,8 @@
     "@prompt-flow/shared": "*",
     "@prompt-flow/vanilla": "*",
     "@xyflow/vue": "^2.1.0",
-    "vue": "^3.5.13"
+    "vue": "^3.5.13",
+    "@prompt-flow/vue": "*"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",

@@ -1,0 +1,48 @@
+{
+  "name": "@prompt-flow/vue",
+  "version": "1.0.0",
+  "description": "Vue 3 bindings for PromptFlow: reactive usePromptFlow composable and FlowNodeCard for Vue Flow.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs vue"
+  },
+  "dependencies": {
+    "@prompt-flow/core": "^1.0.0"
+  },
+  "peerDependencies": {
+    "@xyflow/vue": "^2.0.0",
+    "vue": "^3.3.0"
+  },
+  "keywords": [
+    "prompt-flow",
+    "vue",
+    "vue3",
+    "composable",
+    "vue-flow",
+    "ai-assistant",
+    "prompt-engineering",
+    "workflow"
+  ],
+  "license": "MIT"
+}

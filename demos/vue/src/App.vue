@@ -4,8 +4,8 @@ import { VueFlow } from '@xyflow/vue';
 import type { NodeTypesObject } from '@xyflow/vue';
 import '@xyflow/vue/dist/style.css';
 import { demoGraph, demoContracts, sharedPlugins } from '@prompt-flow/shared';
-import { usePromptFlow } from './usePromptFlow';
-import FlowNodeCard from './FlowNodeCard.vue';
+import { usePromptFlow, FlowNodeCard } from '@prompt-flow/vue';
+import '@prompt-flow/vue/styles.css';
 import InspectorPanel from './InspectorPanel.vue';
 import RunPanel from './RunPanel.vue';
 

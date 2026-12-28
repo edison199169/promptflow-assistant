@@ -83,14 +83,14 @@ jobs:
           fi
           # Publish in dependency order. "version already exists" is tolerated so tag re-runs are safe;
           # any other error (auth, scope/permission, network) fails the job.
-          for pkg in core vanilla assistant; do
+          for pkg in core vanilla assistant vue react; do
             echo "Publishing @prompt-flow/$pkg ..."
             if out=$(npm publish -w "@prompt-flow/$pkg" --access public 2>&1); then
               echo "$out"
             else
               echo "$out"
-              if echo "$out" | grep -qiE "cannot publish over the previously published versions|You cannot publish over"; then
-                echo "::notice::@prompt-flow/$pkg@${{ steps.ref.outputs.tag }} already published — skipping."
+              if echo "$out" | grep -qiE "cannot publish over the previously published versions|You cannot publish over|previously published"; then
+                echo "::notice::@prompt-flow/$pkg already published — skipping."
               else
                 echo "::error::npm publish failed for @prompt-flow/$pkg"
                 exit 1

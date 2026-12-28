@@ -78,8 +78,15 @@ npm run build:extension    # 构建 MV3 扩展运行时到 extensions/.../vendor
 | `@prompt-flow/core` | 框架无关内核：契约、流程图、RunLoop 引擎、插件注册表 |
 | `@prompt-flow/vanilla` | 原生 TS 工作台 UI + Web Component |
 | `@prompt-flow/assistant` | AI 助手（提示词配置 / 意图解析 / 悬浮聊天 UI / 工作台桥接） |
+| `@prompt-flow/vue` | Vue 3 绑定：`usePromptFlow` 组合式函数 + `FlowNodeCard`（基于 Vue Flow，peer 依赖 `vue` / `@xyflow/vue`） |
+| `@prompt-flow/react` | React 绑定：`usePromptFlow` Hook + `FlowNodeCard`（基于 React Flow，peer 依赖 `react` / `@xyflow/react`） |
 
 ```bash
+npm i @prompt-flow/core @prompt-flow/vanilla @prompt-flow/assistant
+# 或按框架选择绑定层（宿主需自行安装 vue / @xyflow/vue 或 react / @xyflow/react）
+npm i @prompt-flow/core @prompt-flow/vue vue @xyflow/vue
+npm i @prompt-flow/core @prompt-flow/react react react-dom @xyflow/react
+
 npm run build:libs     # 输出各 packages/*/dist（ESM + .d.ts + CSS）
 npm run publish:npm    # 本地按依赖顺序发布（需先 npm login，且拥有 @prompt-flow scope）
 ```
@@ -87,7 +94,7 @@ npm run publish:npm    # 本地按依赖顺序发布（需先 npm login，且拥
 ### 🔁 CI / 发布（GitHub Actions）
 
 - **CI**（`.github/workflows/ci.yml`）：push / PR 到 `main` 时执行 `npm ci` → `typecheck` → `build:all`（含库、五个 Demo、扩展）→ 扩展校验 → 上传扩展 ZIP 工件。
-- **Release**（`.github/workflows/release.yml`）：推送 `v*` 标签时自动构建、创建 GitHub Release 并附带扩展 ZIP，同时按 `core → vanilla → assistant` 顺序发布到 npm。
+- **Release**（`.github/workflows/release.yml`）：推送 `v*` 标签时自动构建、创建 GitHub Release 并附带扩展 ZIP，同时按 `core → vanilla → assistant → vue → react` 顺序发布五个包到 npm。
 - npm 自动发布需要在仓库 **Settings → Secrets and variables → Actions** 配置 `NPM_TOKEN`（具备发布权限的 Automation Token）。
 - 发布示例：
 
@@ -382,7 +389,7 @@ const workbench = createPromptFlow('#app', {
 - 真实 LLM Executor 包（OpenAI / Anthropic / 火山方舟）与流式 token；
 - 契约 Diff / 版本迁移 UI 与导入导出 JSON 的工程文件；
 - 子流程节点（把一张 FlowGraph 注册为另一个图的节点）与并行分支；
-- 节点渲染器的 Vue/React 官方组件包（`@prompt-flow/vue`、`@prompt-flow/react`）。
+- `@prompt-flow/vue`、`@prompt-flow/react` 已提供 `usePromptFlow` 与 `FlowNodeCard` 绑定层，后续可补充 Inspector/RunPanel 等开箱组件与更多主题。
 
 ---
 

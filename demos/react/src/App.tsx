@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { ReactFlow, Background, type NodeTypes } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { demoGraph, demoContracts, sharedPlugins } from '@prompt-flow/shared';
-import { usePromptFlow } from './usePromptFlow';
-import FlowNodeCard from './FlowNodeCard';
+import { usePromptFlow, FlowNodeCard } from '@prompt-flow/react';
+import '@prompt-flow/react/styles.css';
 import InspectorPanel from './InspectorPanel';
 import RunPanel from './RunPanel';
 

@@ -7,16 +7,46 @@
     "noEmit": true,
     "skipLibCheck": true,
     "jsx": "react-jsx",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["vite/client"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "vite/client"
+    ],
     "baseUrl": ".",
     "paths": {
-      "@prompt-flow/core": ["packages/core/src/index.ts"],
-      "@prompt-flow/core/*": ["packages/core/src/*"],
-      "@prompt-flow/vanilla": ["packages/vanilla/src/index.ts"],
-      "@prompt-flow/vanilla/styles.css": ["packages/vanilla/src/styles.css"],
-      "@prompt-flow/shared": ["shared/src/index.ts"],
-      "@prompt-flow/assistant": ["packages/assistant/src/index.ts"]
+      "@prompt-flow/core": [
+        "packages/core/src/index.ts"
+      ],
+      "@prompt-flow/core/*": [
+        "packages/core/src/*"
+      ],
+      "@prompt-flow/vanilla": [
+        "packages/vanilla/src/index.ts"
+      ],
+      "@prompt-flow/vanilla/styles.css": [
+        "packages/vanilla/src/styles.css"
+      ],
+      "@prompt-flow/shared": [
+        "shared/src/index.ts"
+      ],
+      "@prompt-flow/assistant": [
+        "packages/assistant/src/index.ts"
+      ],
+      "@prompt-flow/react": [
+        "packages/react/src/index.ts"
+      ],
+      "@prompt-flow/vue": [
+        "packages/vue/src/index.ts"
+      ],
+      "@prompt-flow/vue/styles.css": [
+        "packages/vue/src/vue-theme.css"
+      ],
+      "@prompt-flow/react/styles.css": [
+        "packages/react/src/react-theme.css"
+      ]
     }
   },
   "include": [
@@ -27,6 +57,7 @@
     "demos/plugins/src",
     "demos/vanilla/src",
     "demos/react/src",
-    "demos/assistant/src"
+    "demos/assistant/src",
+    "packages/react/src"
   ]
 }

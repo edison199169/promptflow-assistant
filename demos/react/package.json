@@ -14,7 +14,8 @@
     "@prompt-flow/vanilla": "*",
     "@xyflow/react": "^12.10.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "@prompt-flow/react": "*"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

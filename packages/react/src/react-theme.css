@@ -1,0 +1,29 @@
+/* React Flow 宿主适配：接入 PromptFlow 设计令牌 */
+.pf-reactflow .react-flow__edge-path { stroke: rgba(150, 162, 210, 0.45); stroke-width: 1.8; }
+.pf-reactflow .react-flow__edge.selected .react-flow__edge-path { stroke: var(--pf-accent); stroke-width: 2.6; }
+.pf-reactflow .react-flow__edge.animated .react-flow__edge-path {
+  stroke: var(--pf-accent); stroke-dasharray: 8 6; animation: pf-dash 0.7s linear infinite;
+}
+.pf-reactflow .react-flow__edge-textbg { fill: var(--pf-surface-solid); }
+.pf-reactflow .react-flow__edge-text { fill: var(--pf-text-2); font-size: 10.5px; font-weight: 600; }
+.pf-reactflow .react-flow__handle { width: 13px; height: 13px; background: #0d1020; border: 2px solid var(--pf-accent); }
+.pf-reactflow .react-flow__handle.source { border-color: var(--pf-accent-2); }
+.pf-reactflow .react-flow__handle:hover { background: var(--pf-accent); }
+.pf-reactflow .react-flow__controls { box-shadow: var(--pf-shadow); border-radius: 12px; overflow: hidden; border: 1px solid var(--pf-border); }
+.pf-reactflow .react-flow__controls-button { background: var(--pf-surface-solid); border-bottom: 1px solid var(--pf-border); width: 30px; height: 30px; }
+.pf-reactflow .react-flow__controls-button svg { fill: var(--pf-text-2); }
+.pf-reactflow .react-flow__minimap { background: rgba(10, 13, 24, 0.72) !important; border: 1px solid var(--pf-border); border-radius: 12px; overflow: hidden; }
+.pf-reactflow .react-flow__attribution { background: transparent; color: var(--pf-text-3); }
+.pf-reactflow .react-flow__selection { background: var(--pf-accent-muted); border: 1px solid var(--pf-accent); }
+.pf-reactflow .react-flow__node { padding: 0; border: 0; background: transparent; }
+.pf-reactflow .react-flow__node:focus { outline: none; }
+/* xyflow 节点根由库定位；覆盖共享 .pf-node 的 absolute，避免包装层高度坍缩为 0 导致边无法渲染 */
+.pf-reactflow .react-flow__node .pf-node { position: relative; width: 100%; }
+.pf-reactflow .react-flow__node-prompt,
+.pf-reactflow .react-flow__node-router,
+.pf-reactflow .react-flow__node-tool,
+.pf-reactflow .react-flow__node-output { width: 248px; }
+
+#app, html, body { height: 100%; margin: 0; }
+body { background: var(--pf-bg); font-family: var(--pf-font); }
+#app { padding: 14px; height: 100vh; }
