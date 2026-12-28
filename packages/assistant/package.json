@@ -1,6 +1,6 @@
 {
   "name": "@prompt-flow/assistant",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "PromptFlow AI 助手：可配置提示词/模型，解析自然语言动作并驱动 PromptFlow 工作台（含悬浮聊天 UI）",
   "type": "module",
   "main": "./dist/index.js",

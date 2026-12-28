@@ -1,6 +1,6 @@
 {
   "name": "@prompt-flow/vue",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Vue 3 bindings for PromptFlow: reactive usePromptFlow composable and FlowNodeCard for Vue Flow.",
   "type": "module",
   "main": "./dist/index.js",

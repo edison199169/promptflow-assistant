@@ -1,6 +1,6 @@
 {
   "name": "@prompt-flow/vanilla",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "PromptFlow 原生 TypeScript 工作台 UI（框架无关，含 Web Component 一键挂载）",
   "type": "module",
   "main": "./dist/index.js",

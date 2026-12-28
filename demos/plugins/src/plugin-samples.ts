@@ -32,7 +32,7 @@ export const echoExecutorPlugin: PromptFlowPlugin = {
  *  否则（如分类器输出 intent）只走基础 JSON Schema 校验。失败会触发 RunLoop 重试。 */
 export const answerRequiredValidatorPlugin: PromptFlowPlugin = {
   name: 'answer-required-validator',
-  version: '1.1.0',
+  version: '1.1.1',
   setup(registry) {
     const v: Validator = async (output, _schema, contract) => {
       const hasAnswerField = !!contract?.outputSchema?.properties && 'answer' in (contract.outputSchema.properties as Record<string, unknown>);
