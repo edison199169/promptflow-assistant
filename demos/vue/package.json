@@ -1,0 +1,22 @@
+{
+  "name": "@prompt-flow/demo-vue",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@prompt-flow/core": "*",
+    "@prompt-flow/shared": "*",
+    "@prompt-flow/vanilla": "*",
+    "@xyflow/vue": "^2.1.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^5.4.11"
+  }
+}

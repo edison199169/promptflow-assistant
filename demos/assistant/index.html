@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PromptFlow · AI 助手驱动 Demo</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      html, body, #app { height: 100%; }
+      body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; background: #eef1f8; }
+      .demo-banner { position: fixed; left: 18px; top: 16px; z-index: 50; display: flex; align-items: center; gap: 10px;
+        padding: 9px 14px; border-radius: 14px; background: rgba(17,23,46,.88); color: #eef2ff; font-size: 13px;
+        box-shadow: 0 12px 30px rgba(15,21,48,.25); backdrop-filter: blur(10px); }
+      .demo-banner .dot { width: 9px; height: 9px; border-radius: 50%; background: #34e0a1; box-shadow: 0 0 0 4px rgba(52,224,161,.18); }
+      .demo-banner b { font-weight: 800; }
+      .demo-banner code { color: #8fe9c8; background: rgba(255,255,255,.08); padding: 1px 7px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div class="demo-banner"><span class="dot"></span><b>AI 助手驱动模式</b><span>右下角 🤖 可用自然语言调用配置与工作台 · 端口 <code>5185</code></span></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

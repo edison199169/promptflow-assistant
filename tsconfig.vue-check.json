@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.check.json",
+  "compilerOptions": {
+    "jsx": "preserve"
+  },
+  "include": [
+    "demos/vue/src",
+    "packages/core/src",
+    "shared/src"
+  ]
+}

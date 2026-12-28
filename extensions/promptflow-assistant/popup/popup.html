@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptFlow AI 助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hd">
+      <span class="logo">P</span>
+      <div class="hd-txt">
+        <b>PromptFlow AI 助手</b>
+        <small id="cfgState">读取配置中…</small>
+      </div>
+      <span class="ver">v0.1</span>
+    </header>
+
+    <section class="card">
+      <div class="row"><span>当前模型</span><b id="mModel">—</b></div>
+      <div class="row"><span>服务地址</span><b id="mBase" class="ellipsis">—</b></div>
+      <div class="row"><span>Key</span><b id="mKey">—</b></div>
+      <div class="row"><span>默认问题</span><b id="mQuery" class="clamp">—</b></div>
+    </section>
+
+    <section class="status" id="pageStatus">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">正在检测当前页面…</span>
+    </section>
+
+    <div class="actions">
+      <button id="launch" class="primary">🪄 吊起 AI 助手</button>
+      <button id="options" class="ghost">⚙️ 打开完整配置</button>
+    </div>
+
+    <p class="tip">
+      助手以悬浮球形式注入当前网页，可直接用自然语言驱动页面中的 PromptFlow 工作台；
+      配置保存在 <code>chrome.storage.local</code>，Popup / Options / 页面助手共享同一份。
+    </p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

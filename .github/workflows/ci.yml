@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Typecheck, build & extension
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build libraries, all demos & extension
+        run: npm run build:all
+
+      - name: Verify MV3 extension
+        run: npm run verify:extension
+
+      - name: Package extension ZIP
+        run: npm run pack:extension -- promptflow-assistant-extension-ci.zip
+
+      - name: Upload extension artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: promptflow-assistant-extension
+          path: dist-release/promptflow-assistant-extension-ci.zip
+          if-no-files-found: error
+          retention-days: 30

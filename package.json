@@ -1,0 +1,45 @@
+{
+  "name": "prompt-flow-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PromptFlow - 可自定义提示词工程闭环的插件化流程库（Core / Vanilla / Vue / React）与四类 Demo",
+  "workspaces": [
+    "packages/*",
+    "shared",
+    "demos/*"
+  ],
+  "scripts": {
+    "dev:vue": "vite --config demos/vue/vite.config.ts",
+    "dev:react": "vite --config demos/react/vite.config.ts",
+    "dev:vanilla": "vite --config demos/vanilla/vite.config.ts",
+    "dev:plugins": "vite --config demos/plugins/vite.config.ts",
+    "dev:assistant": "vite --config demos/assistant/vite.config.ts",
+    "build:vue": "vite build --config demos/vue/vite.config.ts",
+    "build:react": "vite build --config demos/react/vite.config.ts",
+    "build:vanilla": "vite build --config demos/vanilla/vite.config.ts",
+    "build:plugins": "vite build --config demos/plugins/vite.config.ts",
+    "build:assistant": "vite build --config demos/assistant/vite.config.ts",
+    "build:extension": "vite build --config extensions/promptflow-assistant/vite.extension.config.ts",
+    "build:libs": "npm run build -w @prompt-flow/core && npm run build -w @prompt-flow/vanilla && npm run build -w @prompt-flow/assistant",
+    "build:all": "npm run build:libs && npm run build:vue && npm run build:react && npm run build:vanilla && npm run build:plugins && npm run build:assistant && npm run build:extension",
+    "typecheck": "tsc -p tsconfig.check.json && vue-tsc --noEmit -p tsconfig.vue-check.json",
+    "verify:extension": "node scripts/verify-extension.mjs",
+    "pack:extension": "node scripts/package-extension.mjs",
+    "publish:npm": "npm run build:libs && npm publish -w @prompt-flow/core --access public && npm publish -w @prompt-flow/vanilla --access public && npm publish -w @prompt-flow/assistant --access public",
+    "preview:vue": "vite preview --config demos/vue/vite.config.ts --port 4173",
+    "preview:react": "vite preview --config demos/react/vite.config.ts --port 4174",
+    "preview:vanilla": "vite preview --config demos/vanilla/vite.config.ts --port 4175",
+    "preview:plugins": "vite preview --config demos/plugins/vite.config.ts --port 4176"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.2.12"
+  }
+}

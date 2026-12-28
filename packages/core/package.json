@@ -1,0 +1,39 @@
+{
+  "name": "@prompt-flow/core",
+  "version": "0.1.0",
+  "description": "PromptFlow 核心：提示词流程契约、流程图模型、RunLoop 引擎与插件注册表（框架无关）",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs core"
+  },
+  "keywords": [
+    "prompt",
+    "prompt-engineering",
+    "workflow",
+    "flow",
+    "ai",
+    "llm",
+    "agent",
+    "plugin",
+    "framework-agnostic"
+  ],
+  "license": "MIT"
+}

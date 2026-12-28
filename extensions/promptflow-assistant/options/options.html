@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptFlow AI 助手 · 配置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-l">
+        <span class="logo">P</span>
+        <div>
+          <h1>PromptFlow AI 助手配置</h1>
+          <p>同一份配置被 <b>Options 配置页</b>、<b>Popup</b> 与网页内悬浮助手共享（<code>chrome.storage.local</code>）。</p>
+        </div>
+      </div>
+      <span class="badge">Chrome Extension · MV3 · v0.1.0</span>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h2>🧠 模型服务（OpenAI 兼容）</h2>
+        <p class="sub">支持 OpenAI、火山方舟（ARK）、DeepSeek、Moonshot、本地网关等任意兼容 <code>/chat/completions</code> 的服务。留空 Key 时助手使用内置本地规则解析，仍可驱动工作台。</p>
+
+        <label class="field">
+          <span>服务地址 Base URL</span>
+          <input id="baseUrl" type="url" placeholder="https://ark.cn-beijing.volces.com/api/v3" />
+          <em>不要以 / 结尾；助手会自动拼接 /chat/completions</em>
+        </label>
+
+        <label class="field">
+          <span>API Key</span>
+          <div class="key-row">
+            <input id="apiKey" type="password" placeholder="sk-... 仅保存在本机 chrome.storage.local" />
+            <button type="button" id="toggleKey" class="mini">显示</button>
+          </div>
+          <em>Key 只存储在本地浏览器，请求直接发往你填写的模型服务，不经过任何第三方。</em>
+        </label>
+
+        <div class="two">
+          <label class="field">
+            <span>模型 Model</span>
+            <input id="model" type="text" placeholder="doubao-pro-32k / gpt-4o-mini" />
+          </label>
+          <label class="field">
+            <span>温度 Temperature</span>
+            <input id="temperature" type="number" min="0" max="2" step="0.1" />
+          </label>
+        </div>
+
+        <label class="check">
+          <input id="useLLM" type="checkbox" />
+          <span>优先调用真实 LLM 解析自然语言；调用失败（无 Key / 网络 / 鉴权）时自动回退本地规则解析</span>
+        </label>
+
+        <div class="btn-row">
+          <button id="save" class="primary">💾 保存配置</button>
+          <button id="test" class="ghost">🔌 测试连接</button>
+          <span id="saveState" class="state"></span>
+        </div>
+        <pre id="testResult" class="test-result" hidden></pre>
+      </section>
+
+      <section class="panel">
+        <h2>⚙️ 流程运行偏好</h2>
+        <label class="field">
+          <span>默认运行问题</span>
+          <textarea id="defaultQuery" rows="3" placeholder="打开助手后可直接运行的默认问题"></textarea>
+        </label>
+        <label class="field">
+          <span>🧭 自定义提示词工程路线（系统提示词）</span>
+          <textarea id="systemPrompt" rows="6" placeholder="定义助手的角色、边界、必须遵循的流程路线与输出要求。例如：你是严谨的客服流程编排专家，只允许沿技术支持 / 退款两条路线推进；运行前先校验问题分类，并解释每个节点的命中原因……"></textarea>
+          <small class="hint">该内容会作为最高优先级系统指令注入助手；助手可执行的动作仍限制在白名单内，无法越权。</small>
+        </label>
+        <label class="field">
+          <span>Token 预算（单次闭环）</span>
+          <input id="tokenBudget" type="number" min="1000" step="10000" />
+        </label>
+
+        <h2 class="mt">🪄 使用方式</h2>
+        <ol class="steps">
+          <li>保存配置后，点击浏览器工具栏的 <b>PromptFlow 图标</b> → <b>「吊起 AI 助手」</b>。</li>
+          <li>或在任意 <code>http(s)://</code> 网页右下角点击 🤖 悬浮球（扩展会自动注入）。</li>
+          <li>打开 <code>http://localhost:5185</code>（<code>npm run dev:assistant</code>）可体验完整工作台联动：改问题、运行闭环、切模型/主题、导出 JSON。</li>
+          <li>在 <code>chrome://</code>、Chrome 网上应用店等受限页面无法注入，属浏览器安全限制。</li>
+        </ol>
+
+        <h2 class="mt">🔐 数据与权限</h2>
+        <ul class="notes">
+          <li><code>storage</code>：仅保存助手配置；<code>activeTab / scripting</code>：点击吊起时向当前标签注入 UI。</li>
+          <li><code>host_permissions: http(s)://*/*</code> 用于内容脚本注入；不会读取或上报页面数据。</li>
+          <li>卸载扩展即清除全部本地配置。</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="ft">PromptFlow · 可自定义提示词工程闭环库 — Framework-agnostic / Vue / React / Plugin / Chrome Extension</footer>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

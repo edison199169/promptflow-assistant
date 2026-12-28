@@ -1,0 +1,42 @@
+{
+  "name": "@prompt-flow/vanilla",
+  "version": "0.1.0",
+  "description": "PromptFlow 原生 TypeScript 工作台 UI（框架无关，含 Web Component 一键挂载）",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs vanilla"
+  },
+  "dependencies": {
+    "@prompt-flow/core": "^0.1.0"
+  },
+  "keywords": [
+    "prompt",
+    "workflow",
+    "vanilla",
+    "web-component",
+    "framework-agnostic",
+    "ui"
+  ],
+  "license": "MIT"
+}

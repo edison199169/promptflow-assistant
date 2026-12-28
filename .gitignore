@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+dist-release/
+**/tsconfig.build.json
+extensions/promptflow-assistant/vendor/
+*.tsbuildinfo
+
+# 文章与配图（按要求不纳入仓库）
+article/
+
+# Test / browser scratch profiles
+.chrome-ext-test/
+.edge-ext-test/
+.test-*/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# Playwright / test artifacts
+test-results/
+playwright-report/
+coverage/

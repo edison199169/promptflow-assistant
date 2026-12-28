@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@prompt-flow/core": ["packages/core/src/index.ts"],
+      "@prompt-flow/core/*": ["packages/core/src/*"],
+      "@prompt-flow/vanilla": ["packages/vanilla/src/index.ts"],
+      "@prompt-flow/vanilla/styles.css": ["packages/vanilla/src/styles.css"],
+      "@prompt-flow/shared": ["shared/src/index.ts"],
+      "@prompt-flow/assistant": ["packages/assistant/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/core/src",
+    "packages/vanilla/src",
+    "packages/assistant/src",
+    "shared/src",
+    "demos/plugins/src",
+    "demos/vanilla/src",
+    "demos/react/src",
+    "demos/assistant/src"
+  ]
+}
