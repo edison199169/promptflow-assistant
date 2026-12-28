@@ -92,8 +92,8 @@ npm run publish:npm    # 本地按依赖顺序发布（需先 npm login，且拥
 - 发布示例：
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 > 仓库按要求**不包含 `article/` 目录**（公众号文章与配图仅保留在本地）。

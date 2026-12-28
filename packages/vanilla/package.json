@@ -1,6 +1,6 @@
 {
   "name": "@prompt-flow/vanilla",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "PromptFlow 原生 TypeScript 工作台 UI（框架无关，含 Web Component 一键挂载）",
   "type": "module",
   "main": "./dist/index.js",
@@ -28,7 +28,7 @@
     "build": "node ../../scripts/build-package.mjs vanilla"
   },
   "dependencies": {
-    "@prompt-flow/core": "^0.1.0"
+    "@prompt-flow/core": "^1.0.0"
   },
   "keywords": [
     "prompt",

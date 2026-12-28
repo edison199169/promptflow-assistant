@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PromptFlow AI 助手 · 提示词流程控制台",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "在任意网页吊起 PromptFlow 悬浮 AI 助手：自然语言驱动提示词流程闭环、管理模型/Key 配置，并提供独立 Options 配置页。",
   "minimum_chrome_version": "111",
   "icons": {
@@ -26,20 +26,42 @@
     "service_worker": "background/service-worker.js",
     "type": "module"
   },
-  "permissions": ["storage", "activeTab", "scripting"],
-  "host_permissions": ["http://*/*", "https://*/*"],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["vendor/assistant.js", "content/content.js"],
-      "css": ["vendor/assistant.css"],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "vendor/assistant.js",
+        "content/content.js"
+      ],
+      "css": [
+        "vendor/assistant.css"
+      ],
       "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["vendor/assistant.js", "vendor/assistant.css", "icons/*.png"],
-      "matches": ["http://*/*", "https://*/*"]
+      "resources": [
+        "vendor/assistant.js",
+        "vendor/assistant.css",
+        "icons/*.png"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
     }
   ]
 }

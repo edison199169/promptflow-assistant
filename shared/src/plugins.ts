@@ -4,7 +4,7 @@ import { builtinNodeTypesPlugin, mockExecutorPlugin } from '@prompt-flow/core';
 /** 闭环守卫插件：maxIterations / tokenBudget 在 engine.run(options) 中生效，这里做登记与日志 */
 export const loopGuardPlugin: PromptFlowPlugin = {
   name: 'loop-guard',
-  version: '0.1.0',
+  version: '1.0.0',
   setup(registry) {
     registry.registerTheme({
       '--pf-guard-max-iterations': '64',
@@ -16,7 +16,7 @@ export const loopGuardPlugin: PromptFlowPlugin = {
 /** 轨迹记录插件：演示用，把每次执行镜像到 console，真实场景可写后端 */
 export const traceRecorderPlugin: PromptFlowPlugin = {
   name: 'trace-recorder',
-  version: '0.1.0',
+  version: '1.0.0',
   setup() {
     // RunLoop 已在 engine 内维护 executionTrace；
     // 插件可在此注册全局追踪导出、遥测或持久化钩子。

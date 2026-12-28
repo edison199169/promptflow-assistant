@@ -5,7 +5,7 @@ import type { PromptFlowPlugin } from '../types';
 /** 内置语义节点定义：prompt / router / tool / output */
 export const builtinNodeTypesPlugin: PromptFlowPlugin = {
   name: 'builtin-node-types',
-  version: '0.1.0',
+  version: '1.0.0',
   setup(registry) {
     registry.registerNodeType({
       type: 'prompt',
@@ -55,7 +55,7 @@ export const builtinNodeTypesPlugin: PromptFlowPlugin = {
 /** 内置 mock 执行器插件（无真实 LLM 也可运行） */
 export const mockExecutorPlugin: PromptFlowPlugin = {
   name: 'mock-executor',
-  version: '0.1.0',
+  version: '1.0.0',
   setup(registry) {
     registry.registerExecutor('mock', mockExecutor);
     registry.registerExecutor('openai', mockExecutor);
