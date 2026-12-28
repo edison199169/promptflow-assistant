@@ -8,5 +8,9 @@
     "packages/core/src",
     "shared/src",
     "packages/vue/src"
+  ],
+  "exclude": [
+    "**/*.spec.ts",
+    "**/*.test.ts"
   ]
 }

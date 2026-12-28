@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.vue-check.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"]
+  },
+  "include": [
+    "test",
+    "packages/vue/src/**/*.spec.ts",
+    "packages/vue/src",
+    "packages/core/src"
+  ]
+}

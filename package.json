@@ -24,6 +24,10 @@
     "build:libs": "npm run build -w @prompt-flow/core && npm run build -w @prompt-flow/vanilla && npm run build -w @prompt-flow/assistant && npm run build -w @prompt-flow/vue && npm run build -w @prompt-flow/react",
     "build:all": "npm run build:libs && npm run build:vue && npm run build:react && npm run build:vanilla && npm run build:plugins && npm run build:assistant && npm run build:extension",
     "typecheck": "tsc -p tsconfig.check.json && vue-tsc --noEmit -p tsconfig.vue-check.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck:tests": "tsc -p tsconfig.react-test-check.json && vue-tsc --noEmit -p tsconfig.vue-test-check.json",
     "verify:extension": "node scripts/verify-extension.mjs",
     "pack:extension": "node scripts/package-extension.mjs",
     "publish:npm": "npm run build:libs && npm publish -w @prompt-flow/core --access public && npm publish -w @prompt-flow/vanilla --access public && npm publish -w @prompt-flow/assistant --access public && npm publish -w @prompt-flow/vue --access public && npm publish -w @prompt-flow/react --access public",
@@ -33,12 +37,18 @@
     "preview:plugins": "vite preview --config demos/plugins/vite.config.ts --port 4176"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.10.0",
+    "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^4.3.4",
     "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^25.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
+    "vitest": "^2.1.9",
     "vue": "^3.5.13",
     "vue-tsc": "^2.2.12"
   }

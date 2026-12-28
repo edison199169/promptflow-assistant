@@ -59,5 +59,11 @@
     "demos/react/src",
     "demos/assistant/src",
     "packages/react/src"
+  ],
+  "exclude": [
+    "**/*.spec.ts",
+    "**/*.spec.tsx",
+    "**/*.test.ts",
+    "**/*.test.tsx"
   ]
 }

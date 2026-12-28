@@ -54,6 +54,10 @@ npm run build:all
 # 全量严格类型检查（tsc + vue-tsc，覆盖 Vue SFC）
 npm run typecheck
 
+# Vue / React 绑定包单元测试（Vitest + jsdom + @vue/test-utils + Testing Library）
+npm test
+npm run typecheck:tests   # 额外对 *.spec/*.test 做类型检查
+
 # 也可单独构建 / 预览
 npm run build:vue && npm run preview:vue   # preview 默认 :4173（React 4174 / Vanilla 4175 / Plugins 4176）
 ```
@@ -359,6 +363,9 @@ const workbench = createPromptFlow('#app', {
 
 ## 🧪 验证情况
 
+- 单元测试：`npm test` 运行 Vitest（jsdom），覆盖 `@prompt-flow/vue` 与 `@prompt-flow/react` 两个绑定包共 **25 个用例**——
+  hook/composable 的状态投影、节点/边变更回写 core、选择、连接校验（含自环拒绝与 `pf-toast`）、增删节点、运行/重置/卸载销毁，
+  以及 `FlowNodeCard` 的 router/tool/output/prompt 渲染、端口数量与执行态样式；`npm run typecheck:tests` 对测试本身做严格类型检查，0 错误。
 - `npm run build:all`：Vue 46 模块 / React 74 / Vanilla 18 / Plugins 19，**四端构建全部成功**。
 - 严格类型检查：`npm run typecheck`（根 [tsconfig.check.json](./tsconfig.check.json) + [tsconfig.vue-check.json](./tsconfig.vue-check.json)），
   `tsc --strict` 覆盖 core / vanilla / shared / plugins / vanilla / React 入口，`vue-tsc` 覆盖全部 Vue SFC，**0 错误**。

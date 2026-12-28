@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.check.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"]
+  },
+  "include": [
+    "test",
+    "packages/react/src/**/*.test.tsx",
+    "packages/react/src",
+    "packages/core/src"
+  ]
+}
